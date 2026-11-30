@@ -9,13 +9,14 @@
   background: var(--surface); box-shadow: 0 0 0 1px var(--hair-2); color: var(--ink); text-decoration: none;
   font-size: 14px; font-weight: 500; transition: box-shadow .2s var(--ease);
 }
-.ptopics:hover, .ptopics.is-on { box-shadow: 0 0 0 1px var(--ink-3); }
+.ptopics.is-on { box-shadow: 0 0 0 1px var(--ink-3); }
+@media (hover: hover) and (pointer: fine) { .ptopics:hover { box-shadow: 0 0 0 1px var(--ink-3); } }
 .ptopics i { font-size: 16px; color: var(--ink-2); }
 
 /* view title */
 .pcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
 .pcrumb a { color: inherit; text-decoration: none; }
-.pcrumb a:hover { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .pcrumb a:hover { color: var(--ink); } }
 .pdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; }
 .vsub b { color: var(--ink); font-weight: 600; }
 .ppill {
@@ -23,7 +24,7 @@
   background: var(--ink); color: var(--bg); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap;
   transition: transform .2s var(--ease), opacity .2s;
 }
-.ppill:hover { transform: translateY(-1px); }
+@media (hover: hover) and (pointer: fine) { .ppill:hover { transform: translateY(-1px); } }
 .ppill i { font-size: 16px; }
 
 /* cards appear like the app's views */
@@ -51,7 +52,7 @@
 .legend .soft { color: var(--ink-3); }
 .tbl .soft { color: var(--ink-3); font: 500 10.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; margin-left: 6px; }
 .tbl a { color: inherit; text-decoration: none; }
-.tbl a:hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .tbl a:hover { color: var(--accent); } }
 
 /* text inside cards */
 .ptext { color: var(--ink-2); font-size: 15px; line-height: 1.6; max-width: 72ch; }
@@ -60,7 +61,7 @@
 .plist li { margin: 5px 0; }
 .plist b { color: var(--ink); font-weight: 600; }
 .card a:not(.plink):not(.ppill) { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--hair-2); }
-.card a:not(.plink):not(.ppill):hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .card a:not(.plink):not(.ppill):hover { color: var(--accent); } }
 
 /* "Zobacz na stronie": rows like the app's lists */
 .plinks { display: flex; flex-direction: column; }
@@ -69,7 +70,7 @@
 .plink b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .plink small { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
 .plink i { color: var(--ink-3); font-size: 17px; transition: transform .25s var(--ease), color .2s; }
-.plink:hover i { color: var(--accent); transform: translate(2px, -2px); }
+@media (hover: hover) and (pointer: fine) { .plink:hover i { color: var(--accent); transform: translate(2px, -2px); } }
 .bento > .card.s12 .plinks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; }
 .bento > .card.s12 .plink { border-top: 0; padding-top: 2px; }
 
@@ -89,15 +90,15 @@
 
 /* topics hub: one tile per dział */
 .ptile { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
-.ptile:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hair-2), var(--shadow-pop); }
+@media (hover: hover) and (pointer: fine) { .ptile:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--hair-2), var(--shadow-pop); } }
 .ptile .k i { color: var(--ink-3); font-size: 17px; transition: transform .25s var(--ease), color .2s; }
-.ptile:hover .k i { color: var(--accent); transform: translate(2px, -2px); }
+@media (hover: hover) and (pointer: fine) { .ptile:hover .k i { color: var(--accent); transform: translate(2px, -2px); } }
 .ptile h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 6px; }
 .ptile .stat-value { margin: 4px 0 8px; }
 .ptile-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
 
 .hint a { color: inherit; text-underline-offset: 2px; }
-.hint a:hover { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .hint a:hover { color: var(--ink); } }
 
 @media (max-width: 1040px) { .bento > .card.s12 .plinks { grid-template-columns: 1fr; } .bento > .card.s12 .plink { border-top: 1px solid var(--hair); padding-top: 12px; } .bento > .card.s12 .plink:first-child { border-top: 0; } }
 @media (max-width: 760px) {
@@ -123,3 +124,7 @@
   .pchart .c-halo { r: 26; }
   .pchart .c-plan, .pchart .c-draft { stroke-width: 2.2; }
 }
+
+/* press feedback on touch */
+.ppill:active, .ptopics:active { transform: scale(0.97); }
+.ptile:active { transform: scale(0.985); }

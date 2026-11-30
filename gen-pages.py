@@ -25,7 +25,7 @@ SITE = "https://budzetpolski.com"
 FIRST, LAST = 2011, 2026          # adopted budget laws
 PROJECT = 2027                    # draft law
 TODAY = date.today().isoformat()
-V_STYLE, V_PAGE, V_CHAT_CSS, V_CHAT_JS = 49, 5, 8, 10
+V_STYLE, V_PAGE, V_CHAT_CSS, V_CHAT_JS = 50, 6, 9, 10
 
 
 def load(name):
