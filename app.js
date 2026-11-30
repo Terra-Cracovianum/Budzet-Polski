@@ -427,6 +427,7 @@
     CONTEXT = r[2]; if (CONTEXT) buildPriceLevels();
 
     wireNav();
+    wireMorph();
     wireAxis();
     wireYear();
     wireOverview();
@@ -463,11 +464,12 @@
   }
 
   // ================= NAVIGATION =================
+  var navByKey = false; // tabs changed with the keyboard switch instantly, without the fade
   function wireNav() {
     var nav = document.getElementById("nav");
     VIEW_ORDER.forEach(function (v) {
       var b = document.getElementById(VIEWS[v].tab);
-      b.addEventListener("click", function () { switchView(v, { scroll: true }); });
+      b.addEventListener("click", function () { switchView(v, { scroll: true, instant: navByKey }); navByKey = false; });
     });
     // roving focus with arrow keys (WAI-ARIA tabs)
     nav.addEventListener("keydown", function (ev) {
@@ -482,11 +484,44 @@
       if (j == null) return;
       ev.preventDefault();
       tabs[j].focus();
+      navByKey = true;
       tabs[j].click();
     });
     document.addEventListener("click", function (ev) {
       var go = ev.target.closest && ev.target.closest("[data-go]");
       if (go) { ev.preventDefault(); switchView(go.getAttribute("data-go"), { scroll: true }); }
+    });
+  }
+
+  // ================= BARS MORPH BETWEEN STATES =================
+  // When a list of bars is redrawn (new year, new amount), each bar that was already there
+  // starts from its previous length and moves to the new one, so the change itself is visible.
+  // Runs in a MutationObserver, i.e. after the redraw and before the next paint.
+  var FILLS = ".mbar-fill, .taxbar-fill, .dd-fill, .mv-fill";
+  var FILL_ROW = ".mbar, .taxbar, .dd-part, .mv-row", FILL_NAME = ".mbar-name, .taxbar-name, .dd-part-name, .mv-name";
+  function fillKey(f) { var r = f.closest(FILL_ROW), n = r && r.querySelector(FILL_NAME); return n ? n.textContent.trim() : null; }
+  function wireMorph() {
+    if (!window.MutationObserver) return;
+    ["tree-rest", "tax-split", "dzial-detail", "movers", "exec-list"].forEach(function (id) {
+      var host = document.getElementById(id); if (!host) return;
+      new MutationObserver(function (recs) {
+        if (prefersReduced() || (id === "dzial-detail" && !host.classList.contains("is-open"))) return;
+        var prev = {};
+        recs.forEach(function (r) {
+          Array.prototype.forEach.call(r.removedNodes, function (n) {
+            if (n.nodeType !== 1) return;
+            var fs = n.matches && n.matches(FILLS) ? [n] : n.querySelectorAll(FILLS);
+            Array.prototype.forEach.call(fs, function (f) { var k = fillKey(f); if (k) prev[k] = parseFloat(f.style.width); });
+          });
+        });
+        var moving = [];
+        host.querySelectorAll(FILLS).forEach(function (f) {
+          var k = fillKey(f), was = k && prev[k], now = parseFloat(f.style.width);
+          if (!was || !now || f.classList.contains("is-morph")) return;
+          f.classList.add("is-morph"); f.style.transform = "scaleX(" + (was / now).toFixed(4) + ")"; moving.push(f);
+        });
+        if (moving.length) { void host.offsetWidth; moving.forEach(function (f) { f.style.transform = ""; }); }
+      }).observe(host, { childList: true, subtree: true });
     });
   }
 
@@ -517,7 +552,7 @@
       }
     }
     if (prevView === v) { apply(); return; }
-    if (!prefersReduced()) {
+    if (!prefersReduced() && !opts.instant) {
       apply();
       var panel = document.getElementById(VIEWS[v].panel);
       void panel.offsetWidth;
@@ -1428,6 +1463,7 @@
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && dzialDetail != null) closeDzial(true); });
     // simple focus trap inside the sheet
     var sheet = document.getElementById("dzial-detail");
+    wireSheetDrag(sheet);
     sheet.addEventListener("keydown", function (ev) {
       if (ev.key !== "Tab") return;
       var f = sheet.querySelectorAll('button, summary, [href], [tabindex]:not([tabindex="-1"])');
@@ -1436,6 +1472,34 @@
       if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
       else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
     });
+  }
+
+  // Phones: the bottom sheet follows the finger when pulled down from the top of its content,
+  // and closes on a long or fast pull (velocity carries over, like iOS sheets).
+  function wireSheetDrag(sheet) {
+    var y0 = 0, t0 = 0, dy = 0, drag = false, armed = false;
+    sheet.addEventListener("touchstart", function (e) {
+      if (!MOBILE_Q.matches || e.touches.length !== 1 || dzialDetail == null) { armed = false; return; }
+      armed = sheet.scrollTop <= 0; drag = false; dy = 0; y0 = e.touches[0].clientY; t0 = e.timeStamp;
+    }, { passive: true });
+    sheet.addEventListener("touchmove", function (e) {
+      if (!armed) return;
+      if (e.touches.length !== 1) { armed = false; return; }
+      var d = e.touches[0].clientY - y0;
+      if (!drag) {
+        if (d <= 4 || sheet.scrollTop > 0) { if (d < -4) armed = false; return; }
+        drag = true; sheet.classList.add("is-dragging"); y0 += d; t0 = e.timeStamp; d = 0;
+      }
+      e.preventDefault();
+      dy = Math.max(0, d); sheet.style.transform = "translateY(" + dy + "px)";
+    }, { passive: false });
+    function end(e) {
+      if (!drag) { armed = false; return; }
+      var v = dy / Math.max(1, e.timeStamp - t0);
+      drag = armed = false; sheet.classList.remove("is-dragging"); sheet.style.transform = "";
+      if (dy > sheet.offsetHeight * 0.3 || v > 0.11) closeDzial(true);
+    }
+    sheet.addEventListener("touchend", end); sheet.addEventListener("touchcancel", end);
   }
 
   function openDzial(code, push) {
