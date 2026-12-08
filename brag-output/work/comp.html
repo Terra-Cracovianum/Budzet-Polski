@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F2ED; --surface: #FFFFFF; --ink: #1D1D1F; --ink-2: #6E6E73; --ink-3: #A1A1A6;
+    --accent: #8A5A3B; --down: #B0503A; --live: #B07A1E;
+    --sans: "Inter", system-ui, sans-serif; --mono: "IBM Plex Mono", monospace; --serif: "Instrument Serif", Georgia, serif;
+    --shadow: 0 1px 1px rgba(40,30,20,.04), 0 30px 60px -30px rgba(40,30,20,.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  /* soft paper vignette, like the site's warm background */
+  #stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(1200px 700px at 50% 40%, rgba(255,255,255,.55), transparent 70%); }
+  .scene { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; will-change: transform, opacity; }
+  em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 5px rgba(176,122,30,.18); vertical-align: middle; margin-right: 16px; position: relative; top: -3px; }
+
+  /* 1 hook */
+  #s1 .eyebrow { left: 0; right: 0; top: 300px; text-align: center; font-size: 26px; }
+  #s1 .num { left: 0; right: 0; top: 345px; text-align: center; font-weight: 700; font-size: 280px; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
+  #s1 .num small { font-size: 84px; font-weight: 500; color: var(--ink-2); letter-spacing: -.02em; margin-left: 18px; }
+  #s1 .lead { left: 0; right: 0; top: 690px; text-align: center; font-size: 56px; color: var(--ink-2); letter-spacing: -.02em; }
+  #s1 .lead em.s { color: var(--ink); font-size: 66px; }
+
+  /* 2 reveal */
+  #s2 .top { left: 0; right: 0; top: 70px; text-align: center; font-size: 60px; font-weight: 600; letter-spacing: -.03em; }
+  #s2 .top em.s { font-size: 70px; color: var(--accent); }
+  #s2 .win { left: 320px; top: 220px; width: 1280px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(29,29,31,.1), 0 50px 100px -40px rgba(40,30,20,.5); transform-origin: 50% 0%; }
+  #s2 .bar { height: 52px; background: #EFECE6; display: flex; align-items: center; padding: 0 20px; gap: 9px; border-bottom: 1px solid rgba(29,29,31,.08); }
+  #s2 .bar i { width: 13px; height: 13px; border-radius: 50%; background: #D8D3CB; display: block; }
+  #s2 .url { margin: 0 auto; transform: translateX(-30px); background: #fff; border-radius: 10px; padding: 7px 26px; font-size: 19px; font-weight: 500; color: var(--ink); }
+  #s2 .url b { color: var(--ink-3); font-weight: 400; }
+  #s2 .win img { display: block; width: 1280px; }
+
+  /* shared left column for app scenes */
+  .col { left: 96px; top: 0; width: 480px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+  .kick { font-size: 21px; margin-bottom: 22px; }
+  .vh { font-size: 84px; font-weight: 700; letter-spacing: -.04em; line-height: 1.0; }
+  .vh em.s { font-size: 96px; }
+  .vsub { margin-top: 26px; font-size: 28px; line-height: 1.4; color: var(--ink-2); letter-spacing: -.01em; }
+  .card { border-radius: 25px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+  .card img { display: block; width: 100%; }
+
+  /* 3 map */
+  #s3 .map { left: 604px; top: 153px; width: 1220px; }
+  #s3 .hover { left: 16px; top: 62px; width: 462px; height: 358px; border-radius: 10px; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 3px rgba(255,255,255,.85); }
+  #s3 .dim { left: 0; top: 0; width: 1920px; height: 1080px; background: rgba(20,18,16,.32); }
+  #s3 .sheet { left: 1240px; top: 40px; width: 640px; height: 1000px; border-radius: 30px; overflow: hidden; box-shadow: 0 0 0 1px rgba(29,29,31,.10), 0 40px 80px -20px rgba(0,0,0,.45); background: #fff; }
+  #s3 .sheet img { display: block; width: 640px; }
+
+  /* 4 flow */
+  #s4 .flow { left: 604px; top: 193px; width: 1220px; }
+  #s4 .callout { left: 96px; top: 720px; width: 470px; padding: 28px 32px; background: #fff; border-radius: 24px; box-shadow: var(--shadow); }
+  #s4 .callout b { display: block; font-size: 72px; letter-spacing: -.04em; color: var(--down); line-height: 1; margin-bottom: 10px; }
+  #s4 .callout p { font-size: 27px; line-height: 1.35; color: var(--ink); letter-spacing: -.01em; }
+  #s4 .callout p span { color: var(--ink-2); }
+  #s4 .col { justify-content: flex-start; padding-top: 250px; }
+  #s4 .ring { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--down); }
+
+  /* 5 taxes */
+  #s5 .col { width: 760px; }
+  #s5 .tax { left: 978px; top: 70px; width: 846px; }
+  #s5 .big { margin-top: 44px; font-size: 40px; line-height: 1.25; font-weight: 600; letter-spacing: -.025em; }
+  #s5 .big b { color: #4A6382; }
+
+  /* 6 outro */
+  #s6 .logo { left: 780px; top: 250px; width: 360px; }
+  #s6 .site { left: 0; right: 0; top: 470px; text-align: center; font-size: 132px; font-weight: 700; letter-spacing: -.045em; }
+  #s6 .tag { left: 0; right: 0; top: 660px; text-align: center; font-size: 50px; color: var(--ink-2); letter-spacing: -.02em; }
+  #s6 .tag em.s { font-size: 60px; color: var(--ink); }
+  #s6 .org { left: 0; right: 0; top: 830px; text-align: center; font-size: 22px; }
+
+  #cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: none; z-index: 50; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+  #ripple { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 4px solid #fff; display: none; z-index: 49; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <section class="scene" id="s1">
+    <div class="abs mono eyebrow" id="s1e"><span class="dot"></span>Budżet Polski 2026 · plan z ustawy</div>
+    <div class="abs num" id="s1n"><span id="s1v">0,0</span><small>mld zł</small></div>
+    <div class="abs lead" id="s1l">Tyle państwo planuje wydać w <em class="s">2026 roku.</em></div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="abs top" id="s2t">918,9 mld zł wydatków, <em class="s">rozłożone na czynniki pierwsze.</em></div>
+    <div class="abs win" id="s2w">
+      <div class="bar"><i></i><i></i><i></i><span class="url">budzetpolski.com</span></div>
+      <img src="shots/c-overview.png">
+    </div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="abs col" id="s3c">
+      <p class="mono kick">Mapa wydatków · 2026</p>
+      <h2 class="vh">Na co idą <em class="s">pieniądze</em>?</h2>
+      <p class="vsub">Każde pole to jeden obszar budżetu. Im większe pole, tym więcej pieniędzy.</p>
+    </div>
+    <div class="abs card map" id="s3m"><img src="shots/c-tree.png"><div class="abs hover" id="s3h"></div></div>
+    <div class="abs dim" id="s3d"></div>
+    <div class="abs sheet" id="s3s"><img src="shots/c-sheet.png"></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="abs col" id="s4c">
+      <p class="mono kick">Przepływ pieniędzy · 2026</p>
+      <h2 class="vh">Skąd przychodzą i dokąd <em class="s">płyną</em>?</h2>
+    </div>
+    <div class="abs card flow" id="s4f"><img src="shots/c-flow.png"></div>
+    <div class="abs ring" id="s4r"></div>
+    <div class="abs callout" id="s4o"><b>30 gr</b><p>z każdej wydanej złotówki trzeba pożyczyć. <span>Razem 271,7 mld zł.</span></p></div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="abs col" id="s5c">
+      <p class="mono kick">Twoje podatki · 2026</p>
+      <h2 class="vh">Ile to znaczy<br><em class="s">dla mnie</em>?</h2>
+      <p class="big" id="s5b">Z 5 000 zł podatku <b>1 066 zł</b> idzie na ubezpieczenia społeczne.</p>
+    </div>
+    <div class="abs card tax" id="s5k"><img id="s5i" src="shots/c-tax-empty.png"></div>
+  </section>
+
+  <section class="scene" id="s6">
+    <img class="abs logo" id="s6l" src="/logo.svg">
+    <div class="abs site" id="s6s">budzetpolski.com</div>
+    <div class="abs tag" id="s6t">Dane prosto z <em class="s">ustawy budżetowej.</em></div>
+    <div class="abs mono org" id="s6o">Budżet państwa 2011–2027 · w prostym widoku</div>
+  </section>
+
+  <div id="ripple"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5 L4 19 L8.6 14.8 L11.6 21.5 L14.4 20.3 L11.5 13.7 L17.8 13.7 Z" fill="#1D1D1F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- preload all tax states -->
+<div style="position:absolute;left:-9999px">
+  <img src="shots/c-tax-5.png"><img src="shots/c-tax-50.png"><img src="shots/c-tax-500.png"><img src="shots/c-tax-5000.png">
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const outQuint = (x) => 1 - Math.pow(1 - x, 5);
+const outExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+// Enter: fade + rise. Exit: fade + lift. Returns [opacity, dy].
+function io(t, inA, inB, outA, outB, rise = 28) {
+  const i = outCubic(seg(t, inA, inB));
+  const o = outB != null ? inOut(seg(t, outA, outB)) : 0;
+  return [i * (1 - o), (1 - i) * rise - o * 18];
+}
+function put(el, op, dy = 0, extra = '') { el.style.opacity = op; el.style.transform = `translateY(${dy}px) ${extra}`; }
+
+const SCENES = [['s1', 0, 4], ['s2', 4, 7], ['s3', 7, 11], ['s4', 11, 15], ['s5', 15, 19.5], ['s6', 19.5, 22.01]];
+const fmt = (v) => v.toFixed(1).replace('.', ',');
+
+window.render = function (t) {
+  for (const [id, a, b] of SCENES) $(id).style.display = t >= a && t < b ? 'block' : 'none';
+  const cur = $('cursor'), rip = $('ripple');
+  cur.style.display = 'none'; rip.style.display = 'none';
+
+  // ---- 1 hook
+  if (t < 4) {
+    let [o, d] = io(t, 0.0, 0.45, 3.72, 3.98); put($('s1e'), o, d);
+    const n = outExpo(seg(t, 0.15, 1.45));
+    $('s1v').textContent = fmt(918.9 * n);
+    [o, d] = io(t, 0.05, 0.4, 3.72, 3.98, 40); put($('s1n'), o, d, `scale(${lerp(0.94, 1, outCubic(seg(t, 0.05, 1.5)))})`);
+    [o, d] = io(t, 1.55, 2.0, 3.72, 3.98); put($('s1l'), o, d);
+  }
+  // ---- 2 reveal
+  else if (t < 7) {
+    let [o, d] = io(t, 4.0, 4.4, 6.72, 6.98); put($('s2t'), o, d);
+    const r = outQuint(seg(t, 4.08, 4.9));
+    const out = inOut(seg(t, 6.7, 7.0));
+    const w = $('s2w');
+    w.style.opacity = 1 - out;
+    w.style.transform = `translateY(${lerp(760, 0, r) + out * 30}px) scale(${lerp(1, 1.045, inOut(seg(t, 4.6, 7.0)))})`;
+  }
+  // ---- 3 map
+  else if (t < 11) {
+    let [o, d] = io(t, 7.0, 7.45, 10.72, 10.98); put($('s3c'), o, d);
+    const m = $('s3m');
+    const wipe = inOut(seg(t, 7.1, 7.9));
+    m.style.clipPath = `inset(0 ${(1 - wipe) * 100}% 0 0 round 25px)`;
+    const blur = outCubic(seg(t, 9.05, 9.4));
+    const out = inOut(seg(t, 10.7, 10.98));
+    m.style.filter = `blur(${blur * 6}px)`;
+    m.style.opacity = 1 - out;
+    m.style.transform = `translateX(${lerp(40, 0, outCubic(seg(t, 7.1, 7.9)))}px) scale(${lerp(1, 0.985, blur)})`;
+    $('s3h').style.opacity = seg(t, 8.75, 8.9) * (1 - seg(t, 9.05, 9.2));
+    $('s3d').style.opacity = blur * (1 - out);
+    const sh = outQuint(seg(t, 9.08, 9.7));
+    $('s3s').style.transform = `translateX(${lerp(760, 0, sh)}px)`;
+    $('s3s').style.opacity = (t < 9.08 ? 0 : 1) * (1 - out);
+    // cursor: 8.0 -> tile at 8.85, click 9.0
+    if (t >= 7.95 && t < 9.45) {
+      const mv = inOut(seg(t, 8.05, 8.85));
+      const x = lerp(1560, 851, mv), y = lerp(960, 393, mv);
+      const press = t >= 8.95 && t < 9.1 ? 0.84 : 1;
+      cur.style.display = 'block';
+      cur.style.opacity = seg(t, 7.95, 8.1) * (1 - seg(t, 9.25, 9.45));
+      cur.style.transform = `translate(${x - 10}px, ${y - 4}px) scale(${press})`;
+      if (t >= 8.98 && t < 9.45) {
+        const rp = outCubic(seg(t, 8.98, 9.45));
+        rip.style.display = 'block'; rip.style.left = '851px'; rip.style.top = '393px';
+        rip.style.opacity = 0.9 * (1 - rp); rip.style.transform = `scale(${0.4 + rp * 1.6})`;
+      }
+    }
+  }
+  // ---- 4 flow
+  else if (t < 15) {
+    let [o, d] = io(t, 11.0, 11.45, 14.72, 14.98); put($('s4c'), o, d);
+    const f = $('s4f');
+    const wipe = inOut(seg(t, 11.15, 12.35));
+    const out = inOut(seg(t, 14.7, 14.98));
+    f.style.clipPath = `inset(0 ${(1 - wipe) * 100}% 0 0 round 25px)`;
+    f.style.opacity = 1 - out;
+    [o, d] = io(t, 12.3, 12.75, 14.72, 14.98, 36); put($('s4o'), o, d);
+    // pulse on the deficit node, once per beat from 12.5
+    const r = $('s4r');
+    if (t >= 12.5 && t < 14.7) {
+      const ph = ((t - 12.5) % 1.0) / 1.0;
+      r.style.display = 'block';
+      r.style.left = (604 + 207 - 20) + 'px'; r.style.top = (193 + 517 - 20) + 'px';
+      r.style.opacity = 0.85 * (1 - ph) * (1 - out);
+      r.style.transform = `scale(${1 + ph * 2.2})`;
+    } else r.style.display = 'none';
+  }
+  // ---- 5 taxes
+  else if (t < 19.5) {
+    let [o, d] = io(t, 15.0, 15.45, 19.22, 19.48); put($('s5c'), o, d);
+    [o, d] = io(t, 16.55, 17.0, 19.22, 19.48, 30); put($('s5b'), o, d);
+    const k = $('s5k');
+    const out = inOut(seg(t, 19.2, 19.48));
+    k.style.opacity = outCubic(seg(t, 15.05, 15.5)) * (1 - out);
+    k.style.transform = `translateY(${lerp(60, 0, outQuint(seg(t, 15.05, 15.7))) - out * 18}px)`;
+    const v = t < 15.75 ? 'empty' : t < 16.0 ? '5' : t < 16.25 ? '50' : t < 16.5 ? '500' : '5000';
+    const src = 'shots/c-tax-' + v + '.png';
+    if (!$('s5i').src.endsWith(src)) $('s5i').src = src;
+  }
+  // ---- 6 outro
+  else {
+    let [o, d] = io(t, 19.55, 20.0); put($('s6l'), o, d);
+    [o, d] = io(t, 19.7, 20.15, null, null, 34); put($('s6s'), o, d);
+    [o, d] = io(t, 19.95, 20.4); put($('s6t'), o, d);
+    [o, d] = io(t, 20.15, 20.6); put($('s6o'), o, d);
+  }
+};
+window.ready = async function () {
+  const T = 'Budżet ąęółśżźćń 0123456789';
+  await Promise.all(['400 40px Inter', '500 40px Inter', '600 40px Inter', '700 40px Inter', 'italic 400 40px "Instrument Serif"', '400 20px "IBM Plex Mono"', '500 20px "IBM Plex Mono"'].map((f) => document.fonts.load(f, T)));
+  await document.fonts.ready;
+  await Promise.all([...document.images].map((i) => i.complete ? i.decode().catch(() => {}) : new Promise((r) => { i.onload = i.onerror = r; })));
+  return document.fonts.check('700 40px Inter') && document.fonts.check('italic 40px "Instrument Serif"');
+};
+</script>
+</body>
+</html>
