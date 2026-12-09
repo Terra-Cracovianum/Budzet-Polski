@@ -2,10 +2,10 @@
  "_instrukcja": "Jedyny plik do aktualizacji historii budżetu 2027 (budzet-2027.html). Kwoty w mld zł. Gdy Sejm/Senat/Prezydent coś zmieni: (1) uzupełnij kolejną pozycję w 'wersje', (2) przestaw statusy w 'kalendarz' (done / current / planned) i daty, (3) dopisz wpis do 'dziennik', (4) zmień 'meta.aktualizacja' i 'meta.etap'. Strona przeliczy resztę sama.",
  "meta": {
   "rok": 2027,
-  "aktualizacja": "2026-10-03",
-  "etap": "sejm",
-  "etap_krotko": "Projekt w Sejmie",
-  "etap_opis": "Rada Ministrów przyjęła projekt 29 września 2026 r. i przekazała go Sejmowi. Przed nami pierwsze czytanie.",
+  "aktualizacja": "2026-12-09",
+  "etap": "senat",
+  "etap_krotko": "Uchwalony przez Sejm, w Senacie",
+  "etap_opis": "Sejm uchwalił ustawę 4 grudnia 2026 r. (236 posłów za, 206 przeciw). Dochody, wydatki i deficyt są takie same jak w projekcie rządu. Teraz ustawą zajmuje się Senat.",
   "druk_sejmowy": "3150",
   "ludnosc": 37333000,
   "cpi_2027": 102.8
@@ -34,11 +34,12 @@
   {
    "id": "sejm",
    "nazwa": "Po uchwaleniu w Sejmie",
-   "kiedy": "planowo 4 grudnia 2026",
+   "kiedy": "4 grudnia 2026",
    "kto": "Sejm",
-   "dochody": null,
-   "wydatki": null,
-   "deficyt": null
+   "dochody": 696.4,
+   "wydatki": 977.6,
+   "deficyt": 281.2,
+   "zrodlo": "Ustawa budżetowa na 2027 r. uchwalona przez Sejm 4.12.2026 (236 za, 206 przeciw, nikt się nie wstrzymał)"
   },
   {
    "id": "senat",
@@ -325,39 +326,39 @@
   },
   {
    "id": "czyt1",
-   "status": "current",
-   "kiedy": "planowo 6–9 października 2026",
+   "status": "done",
+   "kiedy": "październik 2026",
    "kto": "Sejm",
    "nazwa": "Pierwsze czytanie",
    "opis": "Minister finansów przedstawia projekt na sali plenarnej. Opozycja zwykle składa wniosek o odrzucenie w całości."
   },
   {
    "id": "komisja",
-   "status": "planned",
-   "kiedy": "planowo do 20 listopada 2026",
+   "status": "done",
+   "kiedy": "październik–listopad 2026",
    "kto": "Komisja Finansów Publicznych",
    "nazwa": "Prace w komisjach",
    "opis": "Komisje sejmowe przechodzą przez każdą część budżetu: od Kancelarii Prezydenta po rezerwy celowe."
   },
   {
    "id": "czyt2",
-   "status": "planned",
-   "kiedy": "planowo 2 grudnia 2026",
+   "status": "done",
+   "kiedy": "grudzień 2026",
    "kto": "Sejm",
    "nazwa": "Drugie czytanie",
    "opis": "Posłowie zgłaszają poprawki. Każda poprawka zwiększająca wydatki musi wskazać, skąd wziąć pieniądze."
   },
   {
    "id": "czyt3",
-   "status": "planned",
-   "kiedy": "planowo 4 grudnia 2026",
+   "status": "done",
+   "kiedy": "4 grudnia 2026",
    "kto": "Sejm",
    "nazwa": "Trzecie czytanie i głosowanie",
-   "opis": "Sejm głosuje poprawki i całą ustawę. Sejm nie może zwiększyć deficytu ponad kwotę z projektu rządu (art. 220 Konstytucji)."
+   "opis": "Sejm uchwalił ustawę: 236 posłów za, 206 przeciw, nikt się nie wstrzymał. Dochody 696,4 mld zł, wydatki 977,6 mld zł i deficyt 281,2 mld zł pozostały takie jak w projekcie rządu. Sejm nie może zwiększyć deficytu ponad kwotę z projektu (art. 220 Konstytucji)."
   },
   {
    "id": "senat",
-   "status": "planned",
+   "status": "current",
    "kiedy": "planowo do 28 grudnia 2026",
    "kto": "Senat",
    "nazwa": "Senat",
@@ -390,6 +391,14 @@
  ],
  "dziennik": [
   {
+   "data": "2026-12-09",
+   "tekst": "Aktualizujemy etap: budżet 2027 jest w Senacie. Szczegółowe kwoty na stronie (działy, części, rezerwy) nadal pochodzą z projektu (druk nr 3150). Zamienimy je na liczby z ustawy, gdy trafi do Dziennika Ustaw."
+  },
+  {
+   "data": "2026-12-04",
+   "tekst": "Sejm uchwalił ustawę budżetową na 2027 r.: 236 posłów za, 206 przeciw, nikt się nie wstrzymał. Dochody 696,4 mld zł, wydatki 977,6 mld zł, deficyt najwyżej 281,2 mld zł, czyli tyle samo co w projekcie rządu. Ustawa trafia do Senatu."
+  },
+  {
    "data": "2026-10-03",
    "tekst": "Sprawdziliśmy liczby z oficjalnym drukiem sejmowym nr 3150 (projekt ustawy i załączniki). Zgadzają się dochody, wydatki, deficyt, wpływy z VAT, akcyzy, CIT i PIT, obsługa długu, część 29 Obrona narodowa, dotacja dla NFZ i 800+."
   },
@@ -407,6 +416,18 @@
   }
  ],
  "zrodla": [
+  {
+   "t": "bank.pl: Dochody 696,4 mld zł, wydatki 977,6 mld zł, a deficyt nie przekroczy 281,2 mld zł – Sejm uchwalił budżet 2027",
+   "url": "https://bank.pl/?p=567083"
+  },
+  {
+   "t": "TVP Info: Sejm uchwalił ustawę budżetową na 2027 r. Deficyt nie może przekroczyć 281,2 mld zł",
+   "url": "https://www.tvp.info/96869184/sejm-uchwalil-ustawe-budzetowa-na-2027-r-deficyt-nie-moze-przekroczyc-2812-mld-zl"
+  },
+  {
+   "t": "Prawo.pl: Budżet na 2027 r. – Sejm uchwalił",
+   "url": "https://www.prawo.pl/podatki/budzet-2027-r-sejm-uchwalil,1559481.html"
+  },
   {
    "t": "PAP Biznes: Rząd przyjął projekt budżetu na '27 r. z deficytem na poziomie 281,2 mld zł",
    "url": "https://biznes.pap.pl/wiadomosci/gospodarka/rzad-przyjal-projekt-budzetu-na-27-r-z-deficytem-na-poziomie-2812-mld-zl-opis"
