@@ -5,7 +5,7 @@
   "aktualizacja": "2026-12-09",
   "etap": "senat",
   "etap_krotko": "Uchwalony przez Sejm, w Senacie",
-  "etap_opis": "Sejm uchwalił ustawę 4 grudnia 2026 r. (236 posłów za, 206 przeciw). Dochody, wydatki i deficyt są takie same jak w projekcie rządu. Teraz ustawą zajmuje się Senat.",
+  "etap_opis": "Sejm uchwalił ustawę 4 grudnia 2026 r. (236 posłów za, 206 przeciw). Dochody, wydatki i deficyt są takie same jak w projekcie rządu, ale Sejm przesunął 439,9 mln zł między częściami budżetu. Teraz ustawą zajmuje się Senat.",
   "druk_sejmowy": "3150",
   "ludnosc": 37333000,
   "cpi_2027": 102.8
@@ -39,7 +39,7 @@
    "dochody": 696.4,
    "wydatki": 977.6,
    "deficyt": 281.2,
-   "zrodlo": "Ustawa budżetowa na 2027 r. uchwalona przez Sejm 4.12.2026 (236 za, 206 przeciw, nikt się nie wstrzymał)"
+   "zrodlo": "Ustawa budżetowa na rok 2027 z dnia 4 grudnia 2026 r., tekst przekazany do Senatu (236 za, 206 przeciw, nikt się nie wstrzymał)"
   },
   {
    "id": "senat",
@@ -61,7 +61,7 @@
   }
  ],
  "dochody": {
-  "uwaga": "Źródło: druk sejmowy nr 3150, załącznik nr 1 (dochody budżetu państwa w 2027 r.). „Pozostałe” to inne podatki (32,0 mld zł), dochody niepodatkowe (69,3 mld zł) i środki z UE (3,3 mld zł).",
+  "uwaga": "Źródło: ustawa budżetowa na 2027 r. uchwalona przez Sejm, załącznik nr 1 (dochody budżetu państwa w 2027 r.). „Pozostałe” to inne podatki (32,0 mld zł), dochody niepodatkowe (69,3 mld zł) i środki z UE (3,3 mld zł).",
   "podatkowe_razem": 623.8,
   "pozycje": [
    {
@@ -392,7 +392,7 @@
  "dziennik": [
   {
    "data": "2026-12-09",
-   "tekst": "Aktualizujemy etap: budżet 2027 jest w Senacie. Szczegółowe kwoty na stronie (działy, części, rezerwy) nadal pochodzą z projektu (druk nr 3150). Zamienimy je na liczby z ustawy, gdy trafi do Dziennika Ustaw."
+   "tekst": "Sprawdziliśmy całą stronę z tekstem ustawy uchwalonym przez Sejm (tekst przekazany do Senatu, 857 stron). Dochody, wydatki, deficyt, budżet środków europejskich, przychody i rozchody są bez zmian. Sejm przesunął jednak 439,9 mln zł między częściami budżetu. Zaktualizowaliśmy działy, rodzaje wydatków, dysponentów, rezerwy celowe i limit wydatków z art. 1 ust. 4 (1 793,5 mld zł)."
   },
   {
    "data": "2026-12-04",
@@ -416,6 +416,10 @@
   }
  ],
  "zrodla": [
+  {
+   "t": "Sejm RP: Ustawa budżetowa na rok 2027 z dnia 4 grudnia 2026 r., tekst przekazany do Senatu (PDF)",
+   "url": "https://orka.sejm.gov.pl/opinie10.nsf/nazwa/3150_u/$file/3150_u.pdf"
+  },
   {
    "t": "bank.pl: Dochody 696,4 mld zł, wydatki 977,6 mld zł, a deficyt nie przekroczy 281,2 mld zł – Sejm uchwalił budżet 2027",
    "url": "https://bank.pl/?p=567083"
@@ -486,17 +490,17 @@
   }
  ],
  "ustawa": {
-  "_zrodlo": "Druk sejmowy nr 3150 (Sejm X kadencji), projekt ustawy budżetowej na rok 2027 z załącznikami, 29.09.2026. Kwoty w mld zł, przeliczone z tys. zł.",
+  "_zrodlo": "Ustawa budżetowa na rok 2027 z dnia 4 grudnia 2026 r., tekst uchwalony przez Sejm i przekazany do Senatu (druk nr 3150, tekst z 8.12.2026), z załącznikami. Kwoty w mld zł przeliczone z tys. zł. Porównanie z projektem: druk nr 3150 z 29.09.2026 r.",
   "druk": "3150",
   "data_pisma": "2026-09-29",
-  "strony": 856,
+  "strony": 857,
   "zalaczniki": 18,
   "art": {
    "dochody": 696.4,
    "wydatki": 977.6,
    "deficyt": 281.2,
    "wydatki_sektora": 2155.330796,
-   "limit_wydatkow": 1793.357952,
+   "limit_wydatkow": 1793.529913,
    "bse_dochody": 87.27065,
    "bse_wydatki": 106.611475,
    "bse_wynik": -19.340825,
@@ -638,12 +642,12 @@
    {
     "code": "150",
     "name": "Przetwórstwo przemysłowe",
-    "v": 2.02,
+    "v": 2.049,
     "v2026": 2.224,
     "tb": 0.561,
     "sw": 0.0,
-    "wb": 0.82,
-    "wm": 0.009,
+    "wb": 0.844,
+    "wm": 0.013,
     "tm": 0.63
    },
    {
@@ -671,20 +675,20 @@
    {
     "code": "600",
     "name": "Transport i łączność",
-    "v": 27.722,
+    "v": 27.731,
     "v2026": 21.821,
     "tb": 14.944,
     "sw": 0.02,
-    "wb": 5.305,
+    "wb": 5.304,
     "wm": 0.961,
-    "tm": 6.492
+    "tm": 6.503
    },
    {
     "code": "630",
     "name": "Turystyka",
-    "v": 0.118,
+    "v": 0.128,
     "v2026": 0.132,
-    "tb": 0.112,
+    "tb": 0.122,
     "sw": 0.0,
     "wb": 0.005,
     "wm": 0.0,
@@ -693,13 +697,13 @@
    {
     "code": "700",
     "name": "Gospodarka mieszkaniowa",
-    "v": 6.122,
+    "v": 6.123,
     "v2026": 7.034,
     "tb": 2.382,
     "sw": 0.0,
     "wb": 0.027,
     "wm": 0.0,
-    "tm": 3.713
+    "tm": 3.714
    },
    {
     "code": "710",
@@ -726,34 +730,34 @@
    {
     "code": "730",
     "name": "Szkolnictwo wyższe i nauka",
-    "v": 43.269,
+    "v": 43.271,
     "v2026": 41.241,
     "tb": 40.338,
     "sw": 0.0,
     "wb": 1.02,
     "wm": 0.001,
-    "tm": 1.91
+    "tm": 1.912
    },
    {
     "code": "750",
     "name": "Administracja publiczna",
-    "v": 31.609,
+    "v": 31.707,
     "v2026": 30.208,
-    "tb": 3.621,
-    "sw": 0.449,
-    "wb": 26.206,
-    "wm": 1.098,
+    "tb": 3.641,
+    "sw": 0.468,
+    "wb": 26.263,
+    "wm": 1.101,
     "tm": 0.235
    },
    {
     "code": "751",
     "name": "Urzędy naczelnych organów władzy państwowej, kontroli i ochrony prawa oraz sądownictwa",
-    "v": 5.419,
+    "v": 5.228,
     "v2026": 4.69,
-    "tb": 0.112,
-    "sw": 0.019,
-    "wb": 4.831,
-    "wm": 0.458,
+    "tb": 0.085,
+    "sw": 0.018,
+    "wb": 4.731,
+    "wm": 0.394,
     "tm": 0.0
    },
    {
@@ -770,10 +774,10 @@
    {
     "code": "753",
     "name": "Obowiązkowe ubezpieczenia społeczne",
-    "v": 201.394,
+    "v": 201.416,
     "v2026": 195.971,
     "tb": 124.544,
-    "sw": 76.231,
+    "sw": 76.253,
     "wb": 0.618,
     "wm": 0.001,
     "tm": 0.0
@@ -781,22 +785,22 @@
    {
     "code": "754",
     "name": "Bezpieczeństwo publiczne i ochrona przeciwpożarowa",
-    "v": 36.516,
+    "v": 36.622,
     "v2026": 31.139,
-    "tb": 5.455,
+    "tb": 5.466,
     "sw": 0.521,
-    "wb": 27.621,
+    "wb": 27.716,
     "wm": 2.445,
     "tm": 0.475
    },
    {
     "code": "755",
     "name": "Wymiar sprawiedliwości",
-    "v": 30.531,
+    "v": 30.532,
     "v2026": 28.682,
     "tb": 0.594,
     "sw": 0.388,
-    "wb": 27.643,
+    "wb": 27.644,
     "wm": 1.898,
     "tm": 0.009
    },
@@ -814,22 +818,22 @@
    {
     "code": "758",
     "name": "Różne rozliczenia",
-    "v": 151.254,
+    "v": 151.065,
     "v2026": 162.528,
-    "tb": 129.602,
-    "sw": 2.704,
-    "wb": 7.947,
-    "wm": 3.883,
-    "tm": 7.119
+    "tb": 129.52,
+    "sw": 2.684,
+    "wb": 7.872,
+    "wm": 3.871,
+    "tm": 7.118
    },
    {
     "code": "801",
     "name": "Oświata i wychowanie",
-    "v": 5.435,
+    "v": 5.459,
     "v2026": 4.7,
-    "tb": 1.161,
+    "tb": 1.174,
     "sw": 0.04,
-    "wb": 4.062,
+    "wb": 4.073,
     "wm": 0.171,
     "tm": 0.0
    },
@@ -858,9 +862,9 @@
    {
     "code": "853",
     "name": "Pozostałe zadania w zakresie polityki społecznej",
-    "v": 1.935,
+    "v": 1.944,
     "v2026": 2.213,
-    "tb": 0.638,
+    "tb": 0.647,
     "sw": 0.502,
     "wb": 0.785,
     "wm": 0.008,
@@ -869,20 +873,20 @@
    {
     "code": "854",
     "name": "Edukacyjna opieka wychowawcza",
-    "v": 0.306,
+    "v": 0.313,
     "v2026": 0.291,
     "tb": 0.027,
     "sw": 0.005,
-    "wb": 0.258,
+    "wb": 0.265,
     "wm": 0.016,
     "tm": 0.0
    },
    {
     "code": "855",
     "name": "Rodzina",
-    "v": 106.583,
+    "v": 106.626,
     "v2026": 97.922,
-    "tb": 20.061,
+    "tb": 20.104,
     "sw": 86.415,
     "wb": 0.107,
     "wm": 0.0,
@@ -902,11 +906,11 @@
    {
     "code": "921",
     "name": "Kultura i ochrona dziedzictwa narodowego",
-    "v": 5.696,
+    "v": 5.717,
     "v2026": 5.488,
-    "tb": 3.522,
+    "tb": 3.549,
     "sw": 0.001,
-    "wb": 0.845,
+    "wb": 0.84,
     "wm": 0.123,
     "tm": 1.204
    },
@@ -937,31 +941,31 @@
    {
     "id": "tb",
     "name": "Transfery bieżące",
-    "v": 431.016732,
+    "v": 431.038612,
     "opis": "Pieniądze, które budżet przekazuje dalej: do ZUS i KRUS, samorządów, NFZ, uczelni, agencji."
    },
    {
     "id": "wb",
     "name": "Wydatki bieżące",
-    "v": 286.782535,
+    "v": 286.798031,
     "opis": "Codzienne działanie państwa: pensje, utrzymanie urzędów, wojska i sądów. W tym 107 mld zł odsetek od długu."
    },
    {
     "id": "sw",
     "name": "Świadczenia na rzecz osób",
-    "v": 172.549009,
+    "v": 172.569695,
     "opis": "Pieniądze prosto do ludzi: 800+, świadczenia, emerytury mundurowe."
    },
    {
     "id": "wm",
     "name": "Wydatki majątkowe",
-    "v": 50.104628,
+    "v": 50.035577,
     "opis": "Inwestycje samego państwa: sprzęt, budynki, infrastruktura."
    },
    {
     "id": "tm",
     "name": "Transfery majątkowe",
-    "v": 37.147096,
+    "v": 37.158085,
     "opis": "Pieniądze na inwestycje innych: samorządów, kolei, mieszkalnictwa."
    }
   ],
@@ -1006,15 +1010,15 @@
    },
    {
     "name": "Wojewodowie (16 województw)",
-    "v": 54.478056
+    "v": 54.478856
    },
    {
     "name": "Minister Spraw Wewnętrznych i Administracji",
-    "v": 53.822339
+    "v": 53.833839
    },
    {
     "name": "Rezerwy celowe",
-    "v": 50.074552
+    "v": 49.884809
    },
    {
     "name": "Minister Nauki i Szkolnictwa Wyższego",
@@ -1026,23 +1030,23 @@
    },
    {
     "name": "Minister Infrastruktury",
-    "v": 27.82692
+    "v": 27.836717
    },
    {
     "name": "Sądy, Sejm, Prezydent i inne organy niezależne",
-    "v": 25.868591
+    "v": 25.693882
    },
    {
     "name": "Minister Sprawiedliwości",
-    "v": 10.712094
+    "v": 10.71253
    },
    {
     "name": "Minister Rolnictwa i Rozwoju Wsi",
-    "v": 9.264453
+    "v": 9.282766
    }
   ],
   "rezerwy": {
-   "razem": 50.074552,
+   "razem": 49.884809,
    "pozycje": [
     {
      "poz": 8,
@@ -1052,17 +1056,17 @@
     {
      "poz": 49,
      "name": "Utrzymanie rezultatów projektów unijnych",
-     "v": 4.965918
+     "v": 4.941918
     },
     {
      "poz": 44,
      "name": "Dofinansowanie zadań kontynuowanych",
-     "v": 4.879304
+     "v": 4.767691
     },
     {
      "poz": 56,
      "name": "Zmiany systemowe i nowe zadania",
-     "v": 4.319847
+     "v": 4.223224
     },
     {
      "poz": 65,
@@ -1077,7 +1081,7 @@
     {
      "poz": 18,
      "name": "Rolnictwo i skutki złej pogody",
-     "v": 2.384947
+     "v": 2.366634
     },
     {
      "poz": 7,
@@ -1133,6 +1137,11 @@
    "obligacje_oszczednosciowe": 84.317124,
    "bony": 15.381647,
    "przychody_zagraniczne": 240.453396
+  },
+  "tekst": "uchwalona przez Sejm 4 grudnia 2026 r.",
+  "zmiany_sejmu": {
+   "przesuniete": 0.439902,
+   "opis": "Sejm nie zmienił dochodów, wydatków ani deficytu. Przesunął 439,9 mln zł między częściami budżetu. Najwięcej zabrał z rezerw celowych (-189,7 mln zł) oraz z budżetów Sejmu, Senatu, sądów, NIK, KRRiT i innych organów niezależnych. Najwięcej dodał Trybunałowi Konstytucyjnemu (75,5 mln zł; w projekcie rządu jego część nie miała kwoty), ABW (+55,0 mln zł), sprawom zagranicznym (+55,3 mln zł) i części Rodzina (+43,0 mln zł)."
   }
  }
 }

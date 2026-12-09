@@ -742,7 +742,7 @@
     var tot = Math.round(total);
     rows.push(["Wszystko inne", tot - d3.sum(rows, function (r) { return r[1]; })]);
     function row(a, b, cls) { return '<div class="rc-row ' + (cls || "") + '"><span>' + esc(a) + "</span><i></i><b>" + nb(fmt(b)) + "</b></div>"; }
-    $("receipt").innerHTML = '<div class="rc-head"><b>PARAGON</b><span>Budżet państwa · rok 2027</span><span>1 mieszkaniec · projekt, druk nr 3150</span></div>' +
+    $("receipt").innerHTML = '<div class="rc-head"><b>PARAGON</b><span>Budżet państwa · rok 2027</span><span>1 mieszkaniec · ustawa uchwalona przez Sejm</span></div>' +
       rows.map(function (r) { return row(r[0], r[1]); }).join("") +
       '<div class="rc-sum">' + row("SUMA PLN", tot) + row("w tym na kredyt", Math.round(def), "red") + "</div>" +
       '<div class="rc-foot">dziękujemy za zakupy · do zapłaty przez kolejne pokolenia</div><div class="rc-bar" aria-hidden="true"></div>';
@@ -836,7 +836,7 @@
       ["Rodzina", dz["855"].v2026, dz["855"].v, " mld"], ["Dług publiczny / PKB", m.dlug_pkb_proc, D.dlug.pkb.filter(function (p) { return p.rok === 2027; })[0].v, "%"]
     ];
     var tape = $("tape");
-    tape.innerHTML = '<div class="tape-head"><span class="l">2026 · ustawa</span><span></span><span class="r">2027 · projekt</span></div>' + rows.map(function (r) {
+    tape.innerHTML = '<div class="tape-head"><span class="l">2026 · ustawa</span><span></span><span class="r">2027 · ustawa (Sejm)</span></div>' + rows.map(function (r) {
       var mx = Math.max(r[1], r[2]), chg = r[3] === "%" ? signed(r[2] - r[1], 1, " pkt proc.") : signed((r[2] - r[1]) / r[1] * 100, 1, "%");
       return '<div class="trow"><div class="tside l"><span class="tval">' + nb(fmt(r[1], 1)) + r[3] + '</span><span class="tbar"><span data-w="' + (r[1] / mx * 100) + '%"></span></span></div>' +
         '<div class="tmid"><div class="tname">' + r[0] + '</div><div class="tchg">' + chg + "</div></div>" +
