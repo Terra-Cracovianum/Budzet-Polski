@@ -199,7 +199,7 @@ if p:
     add27("budżet 2027 projekt ogółem wydatki dochody deficyt etap sejm",
         f"Projekt budżetu na {PROJECT_YEAR} (druk sejmowy nr {pm['druk_sejmowy']}; etap: {pm['etap_krotko']}): "
         f"wydatki {fmt(art['wydatki'])}, dochody {fmt(art['dochody'])}, deficyt {fmt(art['deficyt'])}. "
-        f"{pm['etap_opis']} To projekt, nie przyjęta ustawa.",
+        f"{pm['etap_opis']} Ustawa jeszcze nie obowiązuje (nie została podpisana i ogłoszona w Dzienniku Ustaw).",
         "przyszły rok następny rok projekt ustawy", always=True,
         nums=[{"k": k, "p": art[k]} for k in ("wydatki", "dochody", "deficyt")])
     add27("pożyczki przychody rozchody potrzeby pożyczkowe limit zadłużenia",

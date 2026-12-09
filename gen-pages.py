@@ -462,7 +462,7 @@ def dzial_page(code):
                   f"Według sprawozdania Ministerstwa Finansów wykonanie w {lc} r. wyniosło {fmt(s[lc]['w'])} mld zł przy planie {fmt(s[lc]['p'])} mld zł ({pct(s[lc]['w'] / s[lc]['p'] * 100, 0)} planu)."))
     if d27:
         q.append((f"Ile na „{sh}” przewiduje projekt budżetu na {PROJECT}?",
-                  f"Projekt ustawy budżetowej na {PROJECT} r. przewiduje {fmt(d27['p'])} mld zł ({pct((d27['p'] / cur['p'] - 1) * 100, sign=True)} wobec ustawy na {LAST}). To projekt, nie uchwalona ustawa."))
+                  f"Projekt ustawy budżetowej na {PROJECT} r. przewiduje {fmt(d27['p'])} mld zł ({pct((d27['p'] / cur['p'] - 1) * 100, sign=True)} wobec ustawy na {LAST}). Etap: {P27['meta']['etap_krotko'].lower()}; ustawa jeszcze nie obowiązuje."))
     body += faq(q)
     crumbs = [("Budżet Polski", "/"), ("Tematy", "/tematy"), (sh, path)]
     title = f"{sh}: wydatki budżetu państwa {first_y}–{max(s)} | Budżet Polski"
@@ -558,7 +558,7 @@ def deficit_page():
                                                     ("/trendy", "Trendy", f"wydatki, dochody i deficyt od {FIRST} r.")])
     body += "</div>"
     body += faq([(f"Jaki jest deficyt budżetu w {LAST} roku?", f"Ustawa budżetowa na {LAST} r. zakłada deficyt {fmt(pts[LAST]['p'])} mld zł."),
-                 (f"Jaki deficyt zakłada projekt budżetu na {PROJECT}?", f"Projekt przewiduje deficyt {fmt(pts[PROJECT]['p'])} mld zł. To projekt, nie uchwalona ustawa."),
+                 (f"Jaki deficyt zakłada projekt budżetu na {PROJECT}?", f"Projekt przewiduje deficyt {fmt(pts[PROJECT]['p'])} mld zł. Etap: {P27['meta']['etap_krotko'].lower()}; ustawa jeszcze nie obowiązuje."),
                  (f"Jaki był faktyczny deficyt w {lc} roku?", f"Według sprawozdania Ministerstwa Finansów wykonany deficyt wyniósł {fmt(pts[lc]['w'])} mld zł przy planie {fmt(pts[lc]['p'])} mld zł.")])
     title = f"Deficyt budżetowy Polski {FIRST}–{PROJECT}: plan i wykonanie | Budżet Polski"
     desc = f"Deficyt budżetu państwa: {fmt(pts[LAST]['p'])} mld zł w {LAST} r., projekt {fmt(pts[PROJECT]['p'])} mld zł na {PROJECT}. Plan i wykonanie od {FIRST} r."
